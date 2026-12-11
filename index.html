@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- =================================================================
+         1. THÔNG TIN HIỂN THỊ KHI GỬI LINK QUA ZALO / MESSENGER / FACEBOOK
+         (Sửa Tiêu đề, Mô tả và đường dẫn ảnh bìa của bạn tại đây)
+         ================================================================= -->
+  <title>Thiệp Mời Cưới | Minh Hiển &amp; Thu Hà</title>
+  <meta name="description"
+    content="Trân trọng kính mời Quý vị đến chung vui trong ngày trọng đại của Minh Hiển &amp; Thu Hà." />
+
+  <!-- Open Graph (Zalo, Facebook, Messenger, Telegram đọc các thẻ này) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="💌 Thiệp Mời Cưới | Minh Hiển &amp; Thu Hà" />
+  <meta property="og:description"
+    content="Trân trọng kính mời Quý vị đến chung vui và xác nhận tham dự lễ cưới của chúng tôi." />
+
+  <!--
+      QUAN TRỌNG: Thay son0854 và TEN_REPO bằng tên tài khoản & kho của bạn trên GitHub.
+      Ví dụ: https://minhhien99.github.io/thiepcuoi/cover.jpg
+      (Ảnh bìa bạn tải lên cùng chỗ với file index.html này và đặt tên là cover.jpg)
+      Mẹo: Nếu sau này đổi ảnh mới mà Zalo vẫn nhớ ảnh cũ, đổi ?v=1 thành ?v=2
+    -->
+  <meta property="og:url" content="https://son0854.github.io/thiepcuoi/" />
+  <meta property="og:image" content="https://son0854.github.io/thiepcuoi/cover.jpg?v=1" />
+  <meta property="og:image:secure_url" content="https://son0854.github.io/thiepcuoi/cover.jpg?v=1" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X / Một số app chat khác -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="💌 Thiệp Mời Cưới | Minh Hiển &amp; Thu Hà" />
+  <meta name="twitter:description"
+    content="Trân trọng kính mời Quý vị đến chung vui và xác nhận tham dự lễ cưới của chúng tôi." />
+  <meta name="twitter:image" content="https://son0854.github.io/thiepcuoi/cover.jpg?v=1" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at top, #7a1c24 0%, #4b0d13 100%);
+      color: #fff8ea;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .loader-card {
+      padding: 32px 24px;
+      max-width: 340px;
+      width: calc(100% - 32px);
+      border: 1px solid rgba(229, 207, 168, 0.45);
+      border-radius: 18px;
+      background: rgba(56, 10, 15, 0.55);
+    }
+
+    .ring {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 16px;
+      border: 3px solid rgba(229, 207, 168, 0.25);
+      border-top-color: #e5cfa8;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #ffe9be;
+    }
+
+    p {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: rgba(255, 248, 234, 0.82);
+      line-height: 1.5;
+    }
+
+    .fallback-link {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: #c69c6d;
+      color: #3a120a;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="loader-card">
+    <div class="ring" aria-hidden="true"></div>
+    <h1>Đang mở Thiệp Mời Cưới...</h1>
+    <p id="statusText">Vui lòng chờ trong giây lát.</p>
+    <a id="manualLink" class="fallback-link" href="#">Mở thiệp ngay</a>
+  </div>
+
+  <script>
+    (function () {
+      // =====================================================================
+      // 2. DÁN LINK GOOGLE APPS SCRIPT (ĐUÔI /exec) CỦA BẠN VÀO DÒNG DƯỚI ĐÂY
+      // =====================================================================
+      var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx1o0OoJ2rI9aih2-F4p2pJRANCd1x2STO7gbq3n_0hteW8U_7oR_l_cp1HwlVA4Rdv9Q/exec';
+
+      var params = new URLSearchParams(window.location.search);
+      var guestName = params.get('name');
+
+      var targetUrl = APPS_SCRIPT_URL;
+      if (guestName && guestName.trim() !== '') {
+        targetUrl += '?name=' + encodeURIComponent(guestName.trim());
+      }
+
+      var manualLink = document.getElementById('manualLink');
+      if (manualLink) {
+        manualLink.href = targetUrl;
+      }
+
+      // Tránh chuyển hướng nhầm nếu chưa thay link mẫu
+      if (APPS_SCRIPT_URL.indexOf('DÁN_LINK_APPS_SCRIPT') !== -1) {
+        var statusText = document.getElementById('statusText');
+        if (statusText) {
+          statusText.textContent = 'Bạn chưa dán Link Apps Script (/exec) vào file index.html.';
+        }
+        return;
+      }
+
+      // Chuyển thẳng sang thiệp cưới Google Apps Script (giữ nguyên tên khách ?name=...)
+      window.location.replace(targetUrl);
+    })();
+  </script>
+</body>
+
+</html>
